@@ -15,9 +15,9 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
     required LoginUseCase loginUseCase,
     required LogoutUseCase logoutUseCase,
     required AuthRepository authRepository,
-  })  : _loginUseCase = loginUseCase,
-        _logoutUseCase = logoutUseCase,
-        _authRepository = authRepository,
+  })  : _loginUseCase = loginUseCase, // ignore: prefer_initializing_formals
+        _logoutUseCase = logoutUseCase, // ignore: prefer_initializing_formals
+        _authRepository = authRepository, // ignore: prefer_initializing_formals
         super(AuthInitial()) {
     on<AuthCheckRequested>(_onCheckRequested);
     on<AuthLoginRequested>(_onLoginRequested);
