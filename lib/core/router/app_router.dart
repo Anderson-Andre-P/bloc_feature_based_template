@@ -10,7 +10,7 @@ import '../../features/profile/presentation/pages/profile_page.dart';
 abstract class AppRoutes {
   static const login = '/login';
   static const home = '/home';
-  static const profile = '/home/profile';
+  static const settings = '/home/settings';
 }
 
 GoRouter createRouter(AuthBloc authBloc) => GoRouter(
@@ -30,7 +30,7 @@ GoRouter createRouter(AuthBloc authBloc) => GoRouter(
           path: AppRoutes.home,
           builder: (_, _) => const HomePage(),
           routes: [
-            GoRoute(path: 'profile', builder: (_, _) => const ProfilePage()),
+            GoRoute(path: 'settings', builder: (_, _) => const ProfilePage()),
           ],
         ),
       ],

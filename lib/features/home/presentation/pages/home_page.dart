@@ -47,8 +47,8 @@ class _HomeViewState extends State<_HomeView> {
         actions: [
           IconButton(
             icon: const Icon(Icons.person_outline_rounded),
-            tooltip: context.l10n.profileTitle,
-            onPressed: () => context.go(AppRoutes.profile),
+            tooltip: context.l10n.settingsTitle,
+            onPressed: () => context.go(AppRoutes.settings),
           ),
         ],
       ),
