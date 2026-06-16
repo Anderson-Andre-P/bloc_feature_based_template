@@ -1,0 +1,23 @@
+{
+  "@@locale": "pt",
+  "appName": "Template",
+  "loginTitle": "Entrar",
+  "emailLabel": "E-mail",
+  "emailHint": "seu@email.com",
+  "passwordLabel": "Senha",
+  "loginButton": "Entrar",
+  "logoutButton": "Sair",
+  "homeTitle": "Início",
+  "homeWelcome": "Bem-vindo, {name}!",
+  "@homeWelcome": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "profileTitle": "Perfil",
+  "themeLabel": "Tema escuro",
+  "errorInvalidCredentials": "Credenciais inválidas",
+  "errorNetwork": "Sem conexão com a internet",
+  "errorServer": "Erro no servidor, tente novamente",
+  "errorUnknown": "Erro inesperado"
+}

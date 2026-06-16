@@ -1,0 +1,23 @@
+{
+  "@@locale": "en",
+  "appName": "Template",
+  "loginTitle": "Sign In",
+  "emailLabel": "Email",
+  "emailHint": "your@email.com",
+  "passwordLabel": "Password",
+  "loginButton": "Sign In",
+  "logoutButton": "Sign Out",
+  "homeTitle": "Home",
+  "homeWelcome": "Welcome, {name}!",
+  "@homeWelcome": {
+    "placeholders": {
+      "name": { "type": "String" }
+    }
+  },
+  "profileTitle": "Profile",
+  "themeLabel": "Dark theme",
+  "errorInvalidCredentials": "Invalid credentials",
+  "errorNetwork": "No internet connection",
+  "errorServer": "Server error, please try again",
+  "errorUnknown": "Unexpected error"
+}
