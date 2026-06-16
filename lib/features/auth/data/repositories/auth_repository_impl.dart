@@ -17,7 +17,7 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<Either<Failure, UserEntity>> login(String email, String password) async {
     try {
       await _dataSource.login(email, password);
-      final user = await _dataSource.getUser(2);
+      final user = await _dataSource.getUser(1);
       return Right(user);
     } on UnauthorizedException {
       return const Left(AuthFailure());

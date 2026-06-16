@@ -18,7 +18,7 @@ class ProfilePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiBlocProvider(
       providers: [
-        BlocProvider(create: (_) => sl<ProfileBloc>()..add(const ProfileLoadRequested(2))),
+        BlocProvider(create: (_) => sl<ProfileBloc>()..add(const ProfileLoadRequested(1))),
         BlocProvider.value(value: sl<ThemeCubit>()),
       ],
       child: Scaffold(

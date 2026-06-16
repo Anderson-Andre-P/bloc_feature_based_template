@@ -5,11 +5,13 @@ import '../network/http_client.dart';
 import '../storage/secure_storage_service.dart';
 import '../theme/theme_cubit.dart';
 import '../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../features/auth/data/datasources/fake/fake_auth_remote_datasource.dart';
 import '../../features/auth/data/repositories/auth_repository_impl.dart';
 import '../../features/auth/domain/repositories/auth_repository.dart';
 import '../../features/auth/domain/usecases/login_usecase.dart';
 import '../../features/auth/domain/usecases/logout_usecase.dart';
 import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/profile/data/datasources/fake/fake_profile_remote_datasource.dart';
 import '../../features/profile/data/datasources/profile_remote_datasource.dart';
 import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
@@ -29,7 +31,8 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => ThemeCubit(sl()));
 
   // Auth - Data
-  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl(), sl()));
+  // Swap FakeAuthRemoteDataSource → AuthRemoteDataSourceImpl(sl(), sl()) to use a real API
+  sl.registerLazySingleton<AuthRemoteDataSource>(() => FakeAuthRemoteDataSource());
   sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()));
 
   // Auth - Domain
@@ -44,7 +47,8 @@ Future<void> initDependencies() async {
       ));
 
   // Profile - Data
-  sl.registerLazySingleton<ProfileRemoteDataSource>(() => ProfileRemoteDataSourceImpl(sl()));
+  // Swap FakeProfileRemoteDataSource → ProfileRemoteDataSourceImpl(sl()) to use a real API
+  sl.registerLazySingleton<ProfileRemoteDataSource>(() => FakeProfileRemoteDataSource());
   sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
 
   // Profile - Domain
