@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
+import '../locale/locale_cubit.dart';
 import '../network/http_client.dart';
 import '../storage/secure_storage_service.dart';
 import '../theme/theme_cubit.dart';
@@ -29,6 +30,7 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton<SecureStorageService>(() => SecureStorageServiceImpl(sl()));
   sl.registerLazySingleton(() => HttpClient(sl(), sl()));
   sl.registerLazySingleton(() => ThemeCubit(sl()));
+  sl.registerLazySingleton(() => LocaleCubit(sl()));
 
   // Auth - Data
   // Swap FakeAuthRemoteDataSource → AuthRemoteDataSourceImpl(sl(), sl()) to use a real API
