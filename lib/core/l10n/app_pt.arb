@@ -14,8 +14,16 @@
       "name": { "type": "String" }
     }
   },
-  "profileTitle": "Perfil",
+  "settingsTitle": "Configurações",
+  "accountSection": "Conta",
+  "preferencesSection": "Preferências",
+  "appInfoSection": "Sobre o app",
   "themeLabel": "Tema escuro",
+  "languageLabel": "Idioma",
+  "languagePtBr": "Português (BR)",
+  "languageEn": "English",
+  "appVersion": "Versão 0.1.0",
+  "appDescription": "Template de Clean Architecture com BLoC, DDD e Feature-based.",
   "errorInvalidCredentials": "Credenciais inválidas",
   "errorNetwork": "Sem conexão com a internet",
   "errorServer": "Erro no servidor, tente novamente",

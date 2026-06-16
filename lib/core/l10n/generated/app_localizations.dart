@@ -152,17 +152,65 @@ abstract class AppLocalizations {
   /// **'Bem-vindo, {name}!'**
   String homeWelcome(String name);
 
-  /// No description provided for @profileTitle.
+  /// No description provided for @settingsTitle.
   ///
   /// In pt, this message translates to:
-  /// **'Perfil'**
-  String get profileTitle;
+  /// **'Configurações'**
+  String get settingsTitle;
+
+  /// No description provided for @accountSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Conta'**
+  String get accountSection;
+
+  /// No description provided for @preferencesSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Preferências'**
+  String get preferencesSection;
+
+  /// No description provided for @appInfoSection.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sobre o app'**
+  String get appInfoSection;
 
   /// No description provided for @themeLabel.
   ///
   /// In pt, this message translates to:
   /// **'Tema escuro'**
   String get themeLabel;
+
+  /// No description provided for @languageLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get languageLabel;
+
+  /// No description provided for @languagePtBr.
+  ///
+  /// In pt, this message translates to:
+  /// **'Português (BR)'**
+  String get languagePtBr;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In pt, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @appVersion.
+  ///
+  /// In pt, this message translates to:
+  /// **'Versão 0.1.0'**
+  String get appVersion;
+
+  /// No description provided for @appDescription.
+  ///
+  /// In pt, this message translates to:
+  /// **'Template de Clean Architecture com BLoC, DDD e Feature-based.'**
+  String get appDescription;
 
   /// No description provided for @errorInvalidCredentials.
   ///

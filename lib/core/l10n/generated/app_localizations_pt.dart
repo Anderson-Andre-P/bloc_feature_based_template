@@ -38,10 +38,35 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get profileTitle => 'Perfil';
+  String get settingsTitle => 'Configurações';
+
+  @override
+  String get accountSection => 'Conta';
+
+  @override
+  String get preferencesSection => 'Preferências';
+
+  @override
+  String get appInfoSection => 'Sobre o app';
 
   @override
   String get themeLabel => 'Tema escuro';
+
+  @override
+  String get languageLabel => 'Idioma';
+
+  @override
+  String get languagePtBr => 'Português (BR)';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get appVersion => 'Versão 0.1.0';
+
+  @override
+  String get appDescription =>
+      'Template de Clean Architecture com BLoC, DDD e Feature-based.';
 
   @override
   String get errorInvalidCredentials => 'Credenciais inválidas';

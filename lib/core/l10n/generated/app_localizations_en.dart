@@ -38,10 +38,35 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get profileTitle => 'Profile';
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get accountSection => 'Account';
+
+  @override
+  String get preferencesSection => 'Preferences';
+
+  @override
+  String get appInfoSection => 'About';
 
   @override
   String get themeLabel => 'Dark theme';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get languagePtBr => 'Português (BR)';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get appVersion => 'Version 0.1.0';
+
+  @override
+  String get appDescription =>
+      'Clean Architecture template with BLoC, DDD and Feature-based structure.';
 
   @override
   String get errorInvalidCredentials => 'Invalid credentials';

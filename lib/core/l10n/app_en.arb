@@ -14,8 +14,16 @@
       "name": { "type": "String" }
     }
   },
-  "profileTitle": "Profile",
+  "settingsTitle": "Settings",
+  "accountSection": "Account",
+  "preferencesSection": "Preferences",
+  "appInfoSection": "About",
   "themeLabel": "Dark theme",
+  "languageLabel": "Language",
+  "languagePtBr": "Português (BR)",
+  "languageEn": "English",
+  "appVersion": "Version 0.1.0",
+  "appDescription": "Clean Architecture template with BLoC, DDD and Feature-based structure.",
   "errorInvalidCredentials": "Invalid credentials",
   "errorNetwork": "No internet connection",
   "errorServer": "Server error, please try again",
