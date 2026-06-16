@@ -18,6 +18,11 @@ import '../../features/profile/data/repositories/profile_repository_impl.dart';
 import '../../features/profile/domain/repositories/profile_repository.dart';
 import '../../features/profile/domain/usecases/get_profile_usecase.dart';
 import '../../features/profile/presentation/bloc/profile_bloc.dart';
+import '../../features/weather/data/datasources/weather_remote_datasource.dart';
+import '../../features/weather/data/repositories/weather_repository_impl.dart';
+import '../../features/weather/domain/repositories/weather_repository.dart';
+import '../../features/weather/domain/usecases/get_weather_usecase.dart';
+import '../../features/weather/presentation/cubit/weather_cubit.dart';
 
 final sl = GetIt.instance;
 
@@ -58,4 +63,14 @@ Future<void> initDependencies() async {
 
   // Profile - Presentation
   sl.registerFactory(() => ProfileBloc(sl()));
+
+  // Weather - Data
+  sl.registerLazySingleton<WeatherRemoteDataSource>(() => WeatherRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<WeatherRepository>(() => WeatherRepositoryImpl(sl()));
+
+  // Weather - Domain
+  sl.registerLazySingleton(() => GetWeatherUseCase(sl()));
+
+  // Weather - Presentation
+  sl.registerFactory(() => WeatherCubit(sl()));
 }
