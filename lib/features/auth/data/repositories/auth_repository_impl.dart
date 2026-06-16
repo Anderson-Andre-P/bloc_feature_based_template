@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:dartz/dartz.dart';
 import '../../../../core/error/exceptions.dart';
 import '../../../../core/error/failures.dart';
@@ -6,6 +7,7 @@ import '../../../../core/utils/constants.dart';
 import '../../domain/entities/user_entity.dart';
 import '../../domain/repositories/auth_repository.dart';
 import '../datasources/auth_remote_datasource.dart';
+import '../models/user_model.dart';
 
 class AuthRepositoryImpl implements AuthRepository {
   final AuthRemoteDataSource _dataSource;
@@ -16,8 +18,10 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Future<Either<Failure, UserEntity>> login(String email, String password) async {
     try {
-      await _dataSource.login(email, password);
+      final token = await _dataSource.login(email, password);
       final user = await _dataSource.getUser(1);
+      await _storage.write(StorageKeys.token, token);
+      await _storage.write(StorageKeys.user, jsonEncode(user.toJson()));
       return Right(user);
     } on UnauthorizedException {
       return const Left(AuthFailure());
@@ -42,5 +46,12 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<bool> isAuthenticated() async {
     final token = await _storage.read(StorageKeys.token);
     return token != null && token.isNotEmpty;
+  }
+
+  @override
+  Future<UserEntity?> getStoredUser() async {
+    final json = await _storage.read(StorageKeys.user);
+    if (json == null) return null;
+    return UserModel.fromJson(jsonDecode(json) as Map<String, dynamic>);
   }
 }

@@ -75,4 +75,36 @@ void main() {
     act: (b) => b.add(AuthLogoutRequested()),
     expect: () => [AuthUnauthenticated()],
   );
+
+  blocTest<AuthBloc, AuthState>(
+    'emits [AuthAuthenticated] on check when token and user exist in storage',
+    build: () {
+      when(() => mockRepository.isAuthenticated()).thenAnswer((_) async => true);
+      when(() => mockRepository.getStoredUser()).thenAnswer((_) async => tUser);
+      return bloc;
+    },
+    act: (b) => b.add(AuthCheckRequested()),
+    expect: () => [const AuthAuthenticated(tUser)],
+  );
+
+  blocTest<AuthBloc, AuthState>(
+    'emits [AuthUnauthenticated] on check when not authenticated',
+    build: () {
+      when(() => mockRepository.isAuthenticated()).thenAnswer((_) async => false);
+      return bloc;
+    },
+    act: (b) => b.add(AuthCheckRequested()),
+    expect: () => [AuthUnauthenticated()],
+  );
+
+  blocTest<AuthBloc, AuthState>(
+    'emits [AuthUnauthenticated] on check when token exists but user data is missing',
+    build: () {
+      when(() => mockRepository.isAuthenticated()).thenAnswer((_) async => true);
+      when(() => mockRepository.getStoredUser()).thenAnswer((_) async => null);
+      return bloc;
+    },
+    act: (b) => b.add(AuthCheckRequested()),
+    expect: () => [AuthUnauthenticated()],
+  );
 }

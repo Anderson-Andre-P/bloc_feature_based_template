@@ -26,7 +26,16 @@ class AuthBloc extends Bloc<AuthEvent, AuthState> {
 
   Future<void> _onCheckRequested(AuthCheckRequested event, Emitter<AuthState> emit) async {
     final isAuth = await _authRepository.isAuthenticated();
-    if (!isAuth) emit(AuthUnauthenticated());
+    if (!isAuth) {
+      emit(AuthUnauthenticated());
+      return;
+    }
+    final user = await _authRepository.getStoredUser();
+    if (user == null) {
+      emit(AuthUnauthenticated());
+      return;
+    }
+    emit(AuthAuthenticated(user));
   }
 
   Future<void> _onLoginRequested(AuthLoginRequested event, Emitter<AuthState> emit) async {
