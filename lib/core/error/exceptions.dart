@@ -3,9 +3,13 @@ class ServerException implements Exception {
   const ServerException([this.message]);
 }
 
-class UnauthorizedException implements Exception {}
+class UnauthorizedException implements Exception {
+  const UnauthorizedException();
+}
 
-class NetworkException implements Exception {}
+class NetworkException implements Exception {
+  const NetworkException();
+}
 
 class CacheException implements Exception {
   final String? message;
