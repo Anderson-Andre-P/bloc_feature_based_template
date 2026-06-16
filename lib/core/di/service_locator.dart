@@ -1,0 +1,55 @@
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_it/get_it.dart';
+import 'package:http/http.dart' as http;
+import '../network/http_client.dart';
+import '../storage/secure_storage_service.dart';
+import '../theme/theme_cubit.dart';
+import '../../features/auth/data/datasources/auth_remote_datasource.dart';
+import '../../features/auth/data/repositories/auth_repository_impl.dart';
+import '../../features/auth/domain/repositories/auth_repository.dart';
+import '../../features/auth/domain/usecases/login_usecase.dart';
+import '../../features/auth/domain/usecases/logout_usecase.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/profile/data/datasources/profile_remote_datasource.dart';
+import '../../features/profile/data/repositories/profile_repository_impl.dart';
+import '../../features/profile/domain/repositories/profile_repository.dart';
+import '../../features/profile/domain/usecases/get_profile_usecase.dart';
+import '../../features/profile/presentation/bloc/profile_bloc.dart';
+
+final sl = GetIt.instance;
+
+Future<void> initDependencies() async {
+  // External
+  sl.registerLazySingleton(() => http.Client());
+  sl.registerLazySingleton(() => const FlutterSecureStorage());
+
+  // Core
+  sl.registerLazySingleton<SecureStorageService>(() => SecureStorageServiceImpl(sl()));
+  sl.registerLazySingleton(() => HttpClient(sl(), sl()));
+  sl.registerLazySingleton(() => ThemeCubit(sl()));
+
+  // Auth - Data
+  sl.registerLazySingleton<AuthRemoteDataSource>(() => AuthRemoteDataSourceImpl(sl(), sl()));
+  sl.registerLazySingleton<AuthRepository>(() => AuthRepositoryImpl(sl(), sl()));
+
+  // Auth - Domain
+  sl.registerLazySingleton(() => LoginUseCase(sl()));
+  sl.registerLazySingleton(() => LogoutUseCase(sl()));
+
+  // Auth - Presentation
+  sl.registerLazySingleton(() => AuthBloc(
+        loginUseCase: sl(),
+        logoutUseCase: sl(),
+        authRepository: sl(),
+      ));
+
+  // Profile - Data
+  sl.registerLazySingleton<ProfileRemoteDataSource>(() => ProfileRemoteDataSourceImpl(sl()));
+  sl.registerLazySingleton<ProfileRepository>(() => ProfileRepositoryImpl(sl()));
+
+  // Profile - Domain
+  sl.registerLazySingleton(() => GetProfileUseCase(sl()));
+
+  // Profile - Presentation
+  sl.registerFactory(() => ProfileBloc(sl()));
+}
