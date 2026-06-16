@@ -40,14 +40,20 @@ class _HomeViewState extends State<_HomeView> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final l10n = context.l10n;
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.l10n.homeTitle),
+        title: Text(l10n.homeTitle),
         actions: [
           IconButton(
+            icon: const Icon(Icons.cloud_outlined),
+            tooltip: l10n.weatherTitle,
+            onPressed: () => context.go(AppRoutes.weather),
+          ),
+          IconButton(
             icon: const Icon(Icons.person_outline_rounded),
-            tooltip: context.l10n.settingsTitle,
+            tooltip: l10n.settingsTitle,
             onPressed: () => context.go(AppRoutes.settings),
           ),
         ],
@@ -60,17 +66,17 @@ class _HomeViewState extends State<_HomeView> {
             children: [
               WelcomeCard(userName: name),
               const SizedBox(height: 28),
-              _buildButtonsSection(context, colorScheme),
+              _buildButtonsSection(context, colorScheme, l10n),
               const SizedBox(height: 28),
-              _buildProgressSection(colorScheme),
+              _buildProgressSection(colorScheme, l10n),
               const SizedBox(height: 28),
-              _buildChipsSection(),
+              _buildChipsSection(l10n),
               const SizedBox(height: 28),
-              _buildSliderSection(colorScheme),
+              _buildSliderSection(colorScheme, l10n),
               const SizedBox(height: 28),
-              _buildListSection(colorScheme),
+              _buildListSection(colorScheme, l10n),
               const SizedBox(height: 28),
-              _buildCardsSection(colorScheme),
+              _buildCardsSection(colorScheme, l10n),
             ],
           );
         },
@@ -78,14 +84,14 @@ class _HomeViewState extends State<_HomeView> {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _showDialog(context),
         icon: const Icon(Icons.info_outline_rounded),
-        label: const Text('Dialog'),
+        label: Text(context.l10n.dialogButton),
       ),
     );
   }
 
-  Widget _buildButtonsSection(BuildContext context, ColorScheme colorScheme) {
+  Widget _buildButtonsSection(BuildContext context, ColorScheme colorScheme, AppLocalizations l10n) {
     return ComponentSection(
-      title: 'Buttons',
+      title: l10n.sectionButtons,
       child: Wrap(
         spacing: 8,
         runSpacing: 8,
@@ -116,7 +122,7 @@ class _HomeViewState extends State<_HomeView> {
           FilledButton.tonal(
             onPressed: () => ScaffoldMessenger.of(context).showSnackBar(
               SnackBar(
-                content: const Text('SnackBar disparado!'),
+                content: Text(l10n.snackbarMessage),
                 behavior: SnackBarBehavior.floating,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 action: SnackBarAction(label: 'OK', onPressed: () {}),
@@ -129,9 +135,9 @@ class _HomeViewState extends State<_HomeView> {
     );
   }
 
-  Widget _buildProgressSection(ColorScheme colorScheme) {
+  Widget _buildProgressSection(ColorScheme colorScheme, AppLocalizations l10n) {
     return ComponentSection(
-      title: 'Progress Indicators',
+      title: l10n.sectionProgress,
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -151,7 +157,8 @@ class _HomeViewState extends State<_HomeView> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('Progresso', style: Theme.of(context).textTheme.bodyMedium),
+                            Text(l10n.progressLabel,
+                                style: Theme.of(context).textTheme.bodyMedium),
                             Text('${(_sliderValue * 100).round()}%',
                                 style: Theme.of(context).textTheme.bodySmall),
                           ],
@@ -166,7 +173,7 @@ class _HomeViewState extends State<_HomeView> {
                           ),
                         ),
                         const SizedBox(height: 16),
-                        const Text('Indeterminado'),
+                        Text(l10n.progressIndeterminate),
                         const SizedBox(height: 8),
                         const LinearProgressIndicator(),
                       ],
@@ -191,10 +198,10 @@ class _HomeViewState extends State<_HomeView> {
     );
   }
 
-  Widget _buildChipsSection() {
+  Widget _buildChipsSection(AppLocalizations l10n) {
     const options = ['Flutter', 'BLoC', 'Clean Arch', 'DDD', 'Dart'];
     return ComponentSection(
-      title: 'Chips',
+      title: l10n.sectionChips,
       child: Wrap(
         spacing: 8,
         runSpacing: 4,
@@ -216,9 +223,9 @@ class _HomeViewState extends State<_HomeView> {
     );
   }
 
-  Widget _buildSliderSection(ColorScheme colorScheme) {
+  Widget _buildSliderSection(ColorScheme colorScheme, AppLocalizations l10n) {
     return ComponentSection(
-      title: 'Slider & Switch',
+      title: l10n.sectionSliderSwitch,
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -228,10 +235,12 @@ class _HomeViewState extends State<_HomeView> {
         child: Column(
           children: [
             SwitchListTile(
-              title: const Text('Notificações'),
-              subtitle: const Text('Receber alertas do app'),
+              title: Text(l10n.notificationsLabel),
+              subtitle: Text(l10n.notificationsSubtitle),
               secondary: Icon(
-                _switchValue ? Icons.notifications_active_rounded : Icons.notifications_off_rounded,
+                _switchValue
+                    ? Icons.notifications_active_rounded
+                    : Icons.notifications_off_rounded,
                 color: colorScheme.primary,
               ),
               value: _switchValue,
@@ -258,15 +267,15 @@ class _HomeViewState extends State<_HomeView> {
     );
   }
 
-  Widget _buildListSection(ColorScheme colorScheme) {
+  Widget _buildListSection(ColorScheme colorScheme, AppLocalizations l10n) {
     final items = [
-      (Icons.palette_outlined, 'Tema', 'Light / Dark mode'),
-      (Icons.language_outlined, 'Idioma', 'PT-BR / EN'),
-      (Icons.security_outlined, 'Segurança', 'Secure Storage'),
-      (Icons.api_outlined, 'API', 'Clean Architecture'),
+      (Icons.palette_outlined, l10n.listTileTheme, l10n.listTileThemeSubtitle),
+      (Icons.language_outlined, l10n.listTileLanguage, l10n.listTileLanguageSubtitle),
+      (Icons.security_outlined, l10n.listTileSecurity, l10n.listTileSecuritySubtitle),
+      (Icons.api_outlined, l10n.listTileApi, l10n.listTileApiSubtitle),
     ];
     return ComponentSection(
-      title: 'List Tiles',
+      title: l10n.sectionListTiles,
       child: Card(
         elevation: 0,
         shape: RoundedRectangleBorder(
@@ -293,15 +302,15 @@ class _HomeViewState extends State<_HomeView> {
     );
   }
 
-  Widget _buildCardsSection(ColorScheme colorScheme) {
+  Widget _buildCardsSection(ColorScheme colorScheme, AppLocalizations l10n) {
     return ComponentSection(
-      title: 'Cards',
+      title: l10n.sectionCards,
       child: Row(
         children: [
           Expanded(
             child: _StatCard(
               icon: Icons.layers_rounded,
-              label: 'Camadas',
+              label: l10n.statLayers,
               value: '3',
               color: colorScheme.primary,
             ),
@@ -310,8 +319,8 @@ class _HomeViewState extends State<_HomeView> {
           Expanded(
             child: _StatCard(
               icon: Icons.widgets_rounded,
-              label: 'Features',
-              value: '3',
+              label: l10n.statFeatures,
+              value: '4',
               color: colorScheme.secondary,
             ),
           ),
@@ -319,8 +328,8 @@ class _HomeViewState extends State<_HomeView> {
           Expanded(
             child: _StatCard(
               icon: Icons.bug_report_outlined,
-              label: 'Testes',
-              value: '11',
+              label: l10n.statTests,
+              value: '16',
               color: colorScheme.tertiary,
             ),
           ),
@@ -330,17 +339,15 @@ class _HomeViewState extends State<_HomeView> {
   }
 
   void _showDialog(BuildContext context) {
+    final l10n = context.l10n;
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
         icon: const Icon(Icons.info_rounded),
-        title: const Text('AlertDialog'),
-        content: const Text(
-          'Exemplo de diálogo modal com ações. '
-          'Use AlertDialog para confirmações e informações importantes.',
-        ),
+        title: Text(l10n.dialogTitle),
+        content: Text(l10n.dialogContent),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Fechar')),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.dialogClose)),
           FilledButton(onPressed: () => Navigator.pop(ctx), child: const Text('OK')),
         ],
       ),
