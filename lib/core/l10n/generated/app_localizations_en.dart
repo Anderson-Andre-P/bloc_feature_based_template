@@ -38,6 +38,94 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get homeExploreComponents => 'Explore the Flutter components below.';
+
+  @override
+  String get sectionButtons => 'Buttons';
+
+  @override
+  String get sectionProgress => 'Progress Indicators';
+
+  @override
+  String get progressLabel => 'Progress';
+
+  @override
+  String get progressIndeterminate => 'Indeterminate';
+
+  @override
+  String get sectionChips => 'Chips';
+
+  @override
+  String get sectionSliderSwitch => 'Slider & Switch';
+
+  @override
+  String get notificationsLabel => 'Notifications';
+
+  @override
+  String get notificationsSubtitle => 'Receive app alerts';
+
+  @override
+  String get sectionListTiles => 'List Items';
+
+  @override
+  String get sectionCards => 'Cards';
+
+  @override
+  String get statLayers => 'Layers';
+
+  @override
+  String get statFeatures => 'Features';
+
+  @override
+  String get statTests => 'Tests';
+
+  @override
+  String get snackbarMessage => 'SnackBar triggered!';
+
+  @override
+  String get dialogButton => 'Dialog';
+
+  @override
+  String get dialogTitle => 'AlertDialog';
+
+  @override
+  String get dialogContent =>
+      'Example modal dialog with actions. Use AlertDialog for important confirmations and information.';
+
+  @override
+  String get dialogClose => 'Close';
+
+  @override
+  String get listTileTheme => 'Theme';
+
+  @override
+  String get listTileThemeSubtitle => 'Light / Dark mode';
+
+  @override
+  String get listTileLanguage => 'Language';
+
+  @override
+  String get listTileLanguageSubtitle => 'PT-BR / EN';
+
+  @override
+  String get listTileSecurity => 'Security';
+
+  @override
+  String get listTileSecuritySubtitle => 'Secure Storage';
+
+  @override
+  String get listTileApi => 'API';
+
+  @override
+  String get listTileApiSubtitle => 'Clean Architecture';
+
+  @override
+  String get archStack => 'Clean Architecture + BLoC + DDD';
+
+  @override
+  String get archStructure => 'Feature-based structure';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -67,6 +155,68 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get appDescription =>
       'Clean Architecture template with BLoC, DDD and Feature-based structure.';
+
+  @override
+  String get weatherTitle => 'Weather';
+
+  @override
+  String get weatherCity => 'São Paulo, BR';
+
+  @override
+  String get weatherLoading => 'Loading weather...';
+
+  @override
+  String get weatherError => 'Could not load weather';
+
+  @override
+  String get weatherRetry => 'Try again';
+
+  @override
+  String get weatherHumidity => 'Humidity';
+
+  @override
+  String get weatherWindSpeed => 'Wind';
+
+  @override
+  String get weatherFeelsLike => 'Feels like';
+
+  @override
+  String weatherLastUpdated(String time) {
+    return 'Updated at $time';
+  }
+
+  @override
+  String get weatherClearSky => 'Clear sky';
+
+  @override
+  String get weatherMainlyClear => 'Mainly clear';
+
+  @override
+  String get weatherPartlyCloudy => 'Partly cloudy';
+
+  @override
+  String get weatherOvercast => 'Overcast';
+
+  @override
+  String get weatherFog => 'Fog';
+
+  @override
+  String get weatherDrizzle => 'Drizzle';
+
+  @override
+  String get weatherRain => 'Rain';
+
+  @override
+  String get weatherSnow => 'Snow';
+
+  @override
+  String get weatherRainShowers => 'Rain showers';
+
+  @override
+  String get weatherThunderstorm => 'Thunderstorm';
+
+  @override
+  String get weatherUnknown => 'Unknown weather';
 
   @override
   String get errorInvalidCredentials => 'Invalid credentials';

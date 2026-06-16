@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../core/l10n/l10n.dart';
 
 class WelcomeCard extends StatelessWidget {
   final String userName;
@@ -9,6 +10,7 @@ class WelcomeCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final l10n = context.l10n;
 
     return Container(
       width: double.infinity,
@@ -33,7 +35,7 @@ class WelcomeCard extends StatelessWidget {
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
-                  'Bem-vindo, $userName!',
+                  l10n.homeWelcome(userName),
                   style: textTheme.titleMedium?.copyWith(
                     color: colorScheme.onPrimary,
                     fontWeight: FontWeight.bold,
@@ -44,7 +46,7 @@ class WelcomeCard extends StatelessWidget {
           ),
           const SizedBox(height: 12),
           Text(
-            'Explore os componentes Flutter abaixo.',
+            l10n.homeExploreComponents,
             style: textTheme.bodyMedium?.copyWith(
               color: colorScheme.onPrimary.withValues(alpha: 0.85),
             ),

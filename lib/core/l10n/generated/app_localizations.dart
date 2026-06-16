@@ -152,6 +152,180 @@ abstract class AppLocalizations {
   /// **'Bem-vindo, {name}!'**
   String homeWelcome(String name);
 
+  /// No description provided for @homeExploreComponents.
+  ///
+  /// In pt, this message translates to:
+  /// **'Explore os componentes Flutter abaixo.'**
+  String get homeExploreComponents;
+
+  /// No description provided for @sectionButtons.
+  ///
+  /// In pt, this message translates to:
+  /// **'Botões'**
+  String get sectionButtons;
+
+  /// No description provided for @sectionProgress.
+  ///
+  /// In pt, this message translates to:
+  /// **'Indicadores de Progresso'**
+  String get sectionProgress;
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Progresso'**
+  String get progressLabel;
+
+  /// No description provided for @progressIndeterminate.
+  ///
+  /// In pt, this message translates to:
+  /// **'Indeterminado'**
+  String get progressIndeterminate;
+
+  /// No description provided for @sectionChips.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chips'**
+  String get sectionChips;
+
+  /// No description provided for @sectionSliderSwitch.
+  ///
+  /// In pt, this message translates to:
+  /// **'Slider & Switch'**
+  String get sectionSliderSwitch;
+
+  /// No description provided for @notificationsLabel.
+  ///
+  /// In pt, this message translates to:
+  /// **'Notificações'**
+  String get notificationsLabel;
+
+  /// No description provided for @notificationsSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Receber alertas do app'**
+  String get notificationsSubtitle;
+
+  /// No description provided for @sectionListTiles.
+  ///
+  /// In pt, this message translates to:
+  /// **'Itens de Lista'**
+  String get sectionListTiles;
+
+  /// No description provided for @sectionCards.
+  ///
+  /// In pt, this message translates to:
+  /// **'Cards'**
+  String get sectionCards;
+
+  /// No description provided for @statLayers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Camadas'**
+  String get statLayers;
+
+  /// No description provided for @statFeatures.
+  ///
+  /// In pt, this message translates to:
+  /// **'Features'**
+  String get statFeatures;
+
+  /// No description provided for @statTests.
+  ///
+  /// In pt, this message translates to:
+  /// **'Testes'**
+  String get statTests;
+
+  /// No description provided for @snackbarMessage.
+  ///
+  /// In pt, this message translates to:
+  /// **'SnackBar disparado!'**
+  String get snackbarMessage;
+
+  /// No description provided for @dialogButton.
+  ///
+  /// In pt, this message translates to:
+  /// **'Diálogo'**
+  String get dialogButton;
+
+  /// No description provided for @dialogTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'AlertDialog'**
+  String get dialogTitle;
+
+  /// No description provided for @dialogContent.
+  ///
+  /// In pt, this message translates to:
+  /// **'Exemplo de diálogo modal com ações. Use AlertDialog para confirmações e informações importantes.'**
+  String get dialogContent;
+
+  /// No description provided for @dialogClose.
+  ///
+  /// In pt, this message translates to:
+  /// **'Fechar'**
+  String get dialogClose;
+
+  /// No description provided for @listTileTheme.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tema'**
+  String get listTileTheme;
+
+  /// No description provided for @listTileThemeSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Light / Dark mode'**
+  String get listTileThemeSubtitle;
+
+  /// No description provided for @listTileLanguage.
+  ///
+  /// In pt, this message translates to:
+  /// **'Idioma'**
+  String get listTileLanguage;
+
+  /// No description provided for @listTileLanguageSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'PT-BR / EN'**
+  String get listTileLanguageSubtitle;
+
+  /// No description provided for @listTileSecurity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Segurança'**
+  String get listTileSecurity;
+
+  /// No description provided for @listTileSecuritySubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Secure Storage'**
+  String get listTileSecuritySubtitle;
+
+  /// No description provided for @listTileApi.
+  ///
+  /// In pt, this message translates to:
+  /// **'API'**
+  String get listTileApi;
+
+  /// No description provided for @listTileApiSubtitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clean Architecture'**
+  String get listTileApiSubtitle;
+
+  /// No description provided for @archStack.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clean Architecture + BLoC + DDD'**
+  String get archStack;
+
+  /// No description provided for @archStructure.
+  ///
+  /// In pt, this message translates to:
+  /// **'Feature-based structure'**
+  String get archStructure;
+
   /// No description provided for @settingsTitle.
   ///
   /// In pt, this message translates to:
@@ -211,6 +385,126 @@ abstract class AppLocalizations {
   /// In pt, this message translates to:
   /// **'Template de Clean Architecture com BLoC, DDD e Feature-based.'**
   String get appDescription;
+
+  /// No description provided for @weatherTitle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tempo'**
+  String get weatherTitle;
+
+  /// No description provided for @weatherCity.
+  ///
+  /// In pt, this message translates to:
+  /// **'São Paulo, BR'**
+  String get weatherCity;
+
+  /// No description provided for @weatherLoading.
+  ///
+  /// In pt, this message translates to:
+  /// **'Carregando clima...'**
+  String get weatherLoading;
+
+  /// No description provided for @weatherError.
+  ///
+  /// In pt, this message translates to:
+  /// **'Não foi possível carregar o clima'**
+  String get weatherError;
+
+  /// No description provided for @weatherRetry.
+  ///
+  /// In pt, this message translates to:
+  /// **'Tentar novamente'**
+  String get weatherRetry;
+
+  /// No description provided for @weatherHumidity.
+  ///
+  /// In pt, this message translates to:
+  /// **'Umidade'**
+  String get weatherHumidity;
+
+  /// No description provided for @weatherWindSpeed.
+  ///
+  /// In pt, this message translates to:
+  /// **'Vento'**
+  String get weatherWindSpeed;
+
+  /// No description provided for @weatherFeelsLike.
+  ///
+  /// In pt, this message translates to:
+  /// **'Sensação'**
+  String get weatherFeelsLike;
+
+  /// No description provided for @weatherLastUpdated.
+  ///
+  /// In pt, this message translates to:
+  /// **'Atualizado às {time}'**
+  String weatherLastUpdated(String time);
+
+  /// No description provided for @weatherClearSky.
+  ///
+  /// In pt, this message translates to:
+  /// **'Céu limpo'**
+  String get weatherClearSky;
+
+  /// No description provided for @weatherMainlyClear.
+  ///
+  /// In pt, this message translates to:
+  /// **'Predominantemente limpo'**
+  String get weatherMainlyClear;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In pt, this message translates to:
+  /// **'Parcialmente nublado'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherOvercast.
+  ///
+  /// In pt, this message translates to:
+  /// **'Nublado'**
+  String get weatherOvercast;
+
+  /// No description provided for @weatherFog.
+  ///
+  /// In pt, this message translates to:
+  /// **'Névoa'**
+  String get weatherFog;
+
+  /// No description provided for @weatherDrizzle.
+  ///
+  /// In pt, this message translates to:
+  /// **'Garoa'**
+  String get weatherDrizzle;
+
+  /// No description provided for @weatherRain.
+  ///
+  /// In pt, this message translates to:
+  /// **'Chuva'**
+  String get weatherRain;
+
+  /// No description provided for @weatherSnow.
+  ///
+  /// In pt, this message translates to:
+  /// **'Neve'**
+  String get weatherSnow;
+
+  /// No description provided for @weatherRainShowers.
+  ///
+  /// In pt, this message translates to:
+  /// **'Pancadas de chuva'**
+  String get weatherRainShowers;
+
+  /// No description provided for @weatherThunderstorm.
+  ///
+  /// In pt, this message translates to:
+  /// **'Trovoada'**
+  String get weatherThunderstorm;
+
+  /// No description provided for @weatherUnknown.
+  ///
+  /// In pt, this message translates to:
+  /// **'Clima desconhecido'**
+  String get weatherUnknown;
 
   /// No description provided for @errorInvalidCredentials.
   ///

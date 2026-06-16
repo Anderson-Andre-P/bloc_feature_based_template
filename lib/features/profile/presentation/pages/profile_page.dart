@@ -111,8 +111,8 @@ class _SettingsView extends StatelessWidget {
           const Divider(height: 1, indent: 16, endIndent: 16),
           ListTile(
             leading: Icon(Icons.layers_outlined, color: colorScheme.onSurfaceVariant),
-            title: const Text('Clean Architecture + BLoC + DDD'),
-            subtitle: const Text('Feature-based structure'),
+            title: Text(l10n.archStack),
+            subtitle: Text(l10n.archStructure),
           ),
         ],
       ),
